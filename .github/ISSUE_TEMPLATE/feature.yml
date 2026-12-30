@@ -1,0 +1,26 @@
+name: Feature request
+description: Suggest an improvement to the study experience.
+title: "[feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: Please share only original examples. Leave out real exam questions, private course material, credentials and backups.
+  - type: textarea
+    id: field-0
+    attributes:
+      label: "What are you trying to do?"
+    validations:
+      required: true
+  - type: textarea
+    id: field-1
+    attributes:
+      label: "What would make that easier?"
+    validations:
+      required: true
+  - type: input
+    id: field-2
+    attributes:
+      label: "Alternatives you have considered"
+    validations:
+      required: false

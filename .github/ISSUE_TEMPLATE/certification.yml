@@ -1,0 +1,26 @@
+name: Certification proposal
+description: Plan a new certification or contribute to a coming soon track.
+title: "[certification] "
+labels: ["certification"]
+body:
+  - type: markdown
+    attributes:
+      value: Please share only original examples. Leave out real exam questions, private course material, credentials and backups.
+  - type: textarea
+    id: field-0
+    attributes:
+      label: "Track name and level"
+    validations:
+      required: true
+  - type: textarea
+    id: field-1
+    attributes:
+      label: "Public certification guide URL"
+    validations:
+      required: true
+  - type: input
+    id: field-2
+    attributes:
+      label: "Proposed coverage and how you can help"
+    validations:
+      required: true
