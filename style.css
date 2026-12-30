@@ -281,6 +281,10 @@ small {
   display: block;
   margin-top: 4px;
 }
+.row {
+  display: flex;
+  align-items: center;
+}
 .row,
 .stat {
   width: 100%;
