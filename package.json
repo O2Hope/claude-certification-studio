@@ -1,0 +1,31 @@
+{
+  "name": "claude-certification-studio",
+  "version": "1.0.0",
+  "description": "Independent Claude certification practice",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "dev": "vite --port 5176 --strictPort",
+    "build": "vite build",
+    "test:e2e": "node test.mjs",
+    "preview": "vite preview",
+    "format": "prettier --check ."
+  },
+  "keywords": [],
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^6.0.2",
+    "@fontsource/newsreader": "^6.0.3",
+    "@ui-sdk/react": "^0.1.0-beta.26",
+    "lucide-react": "^1.97.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sucrase": "^3.35.1"
+  },
+  "private": true,
+  "devDependencies": {
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6"
+  }
+}
