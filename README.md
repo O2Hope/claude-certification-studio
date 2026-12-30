@@ -51,3 +51,7 @@ Open [localhost:5176](http://localhost:5176). For a production build, run `npm r
 The [Pages workflow](.github/workflows/site.yml) checks formatting and content, builds for the repository subpath and runs Chromium against the production bundle. Pull requests only run checks. Successful builds of main publish the dist directory through GitHub Pages. For a fork, select GitHub Actions in Settings → Pages and run the workflow on main.
 
 This is an independent study project. Anthropic does not sponsor or endorse it. For registration and eligibility, consult the [official certification program](https://anthropic-partners.skilljar.com/page/partner-certifications).
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
