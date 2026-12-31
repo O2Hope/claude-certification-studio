@@ -17,6 +17,7 @@
     "@fontsource/newsreader": "^6.0.3",
     "@ui-sdk/react": "^0.1.0-beta.26",
     "lucide-react": "^1.97.0",
+    "monaco-editor": "^0.58.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "sucrase": "^3.35.1"
@@ -28,5 +29,10 @@
     "typescript": "^5.9.3",
     "vite": "^8.4.6"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "overrides": {
+    "monaco-editor": {
+      "dompurify": "3.5.2"
+    }
+  }
 }

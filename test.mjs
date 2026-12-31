@@ -32,12 +32,35 @@ try {
   await page.locator(".track").click();
   assert.equal(await page.getByText("Coming soon").count(), 4);
   await click("Playground");
-  await page.getByRole("tab", { name: "TypeScript" }).click();
-  await page
-    .locator("textarea:visible")
-    .fill(
-      'function solve(blocks:any[]) {return blocks.filter(b=>b.type==="tool_use").map(b=>b.id)}',
+  const lines = page.locator(".editor-area:visible .view-lines");
+  for (const language of ["JavaScript", "TypeScript"]) {
+    await page.getByRole("tab", { name: language }).click();
+    await lines.click();
+    for (const key of [
+      "Control+End",
+      "ArrowUp",
+      "End",
+      "Control+Shift+ArrowLeft",
+    ])
+      await page.keyboard.press(key);
+    await page.keyboard.type("blocks.filt", { delay: 60 });
+    await page.keyboard.press("Control+Space");
+    await page
+      .locator(".suggest-widget:visible .label-name")
+      .filter({ hasText: "filter" })
+      .first()
+      .waitFor();
+    await page.keyboard.press("Tab");
+    await lines.filter({ hasText: "blocks.filter" }).waitFor();
+    await page.keyboard.insertText(
+      '(b => b.type === "tool_use").map(b => b.id)',
     );
+  }
+  await page.reload();
+  await click("Playground");
+  await lines.filter({ hasText: "blocks.filter" }).waitFor();
+  await page.getByRole("tab", { name: "TypeScript" }).click();
+  await lines.filter({ hasText: "blocks.filter" }).waitFor();
   await page.locator("button:visible").filter({ hasText: "Run tests" }).click();
 
   await page.getByText("✓ Solved").first().waitFor();

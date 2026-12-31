@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, lazy, Suspense } from "react";
 import { Tabs, TabsList, TabsTab, TabsPanel } from "@ui-sdk/react/tabs";
 import { Play } from "lucide-react";
 import { selected } from "./tracks/index.js";
 const { labs, hints } = selected;
+const CodeEditor = lazy(() => import("./CodeEditor.jsx"));
 const sandbox = `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:"><script>
 onmessage=e=>{
 const w=new Worker(URL.createObjectURL(new Blob([e.data],{type:'text/javascript'})))
@@ -56,7 +57,11 @@ function canonical(value) {
 function Editor({ d, ts, save, done }) {
   let [title, task, arg, type, answer, tests] = labs[d],
     start =
-      "function solve(" + arg + (ts ? ": " + type : "") + ") {\n  return ",
+      (ts ? "" : "/** @param {" + type + "} " + arg + " */\n") +
+      "function solve(" +
+      arg +
+      (ts ? ": " + type : "") +
+      ") {\n  return ",
     end = "\n}",
     key =
       (selected.id === "developer-foundations" ? "" : selected.id + ":") +
@@ -102,12 +107,9 @@ function Editor({ d, ts, save, done }) {
   return (
     <>
       <p>{task}</p>
-      <textarea
-        spellCheck={false}
-        aria-label="Solution"
-        value={code}
-        onChange={(e) => edit(e.target.value)}
-      />
+      <Suspense fallback={<p role="status">Loading code editor…</p>}>
+        <CodeEditor code={code} onChange={edit} ts={ts} />
+      </Suspense>
       <div className="flex">
         <button
           className="primary"
@@ -147,8 +149,8 @@ export default function Lab(props) {
     <section>
       <h2>{labs[props.d][0]}</h2>
       <p>
-        Simulated Claude data · Tests run locally. TypeScript is transpiled
-        without type checking.
+        Simulated Claude data · Tests run locally. Editor warnings don’t block
+        tests.
       </p>
       <Tabs defaultValue="JavaScript">
         <TabsList aria-label="Language">
